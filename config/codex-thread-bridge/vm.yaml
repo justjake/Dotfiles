@@ -6,10 +6,10 @@ images:
   - location: https://cloud-images.ubuntu.com/minimal/releases/resolute/release-20261105/ubuntu-26.04-minimal-cloudimg-arm64.img
     arch: aarch64
     digest: sha256:750d9f0c077e64734b664d357859d1de97c29d07fa126ac602ce9a939c94eac7
-cpus: 4
-memory: 8GiB
-# Sparse capacity, not reserved host space. Host free space is still the limit.
-disk: 1TiB
+cpus: 10
+memory: 64GiB
+# Sparse on the host; this size caps how much host disk the guest can use.
+disk: 128GiB
 mounts: []
 containerd:
   system: false

@@ -24,6 +24,30 @@ mise -C "$config_dir" install
 mise use --global --fuzzy codex@latest
 codex="$(command -v codex)"
 primary="${CODEX_THREAD_BRIDGE_DEFAULT_HOME:-$HOME/.codex-personal}"
+# A preallocated filesystem keeps login refresh writes working when the root disk fills.
+image=/var/lib/codex-protected/codex-personal.img
+if ! mountpoint -q "$primary"; then
+    if [ -d "$primary" ] && [ -n "$(ls -A "$primary")" ]; then
+        echo "$primary has files but is not mounted from $image; move them onto the image first" >&2
+        exit 1
+    fi
+    if ! sudo test -e "$image"; then
+        sudo install -d -m 700 "$(dirname "$image")"
+        sudo dd if=/dev/zero of="$image" bs=1M count=1024 conv=fsync status=none
+        sudo chmod 600 "$image"
+        sudo mkfs.ext4 -q -m 0 -E nodiscard -L codex-personal "$image"
+        # mkfs punches holes while zeroing inode tables.
+        sudo fallocate -l 1GiB "$image"
+    fi
+    if ! grep -qF " $primary ext4 " /etc/fstab; then
+        echo "$image $primary ext4 loop,nodiscard,noatime,nofail,X-fstrim.notrim,x-systemd.before=user@$(id -u).service 0 2" \
+            | sudo tee -a /etc/fstab >/dev/null
+        sudo systemctl daemon-reload
+    fi
+    mkdir -p "$primary"
+    sudo mount "$primary"
+    sudo chown "$(id -u):$(id -g)" "$primary"
+fi
 mkdir -p "$primary"
 chmod 700 "$primary"
 if [ ! -e "$primary/config.toml" ]; then

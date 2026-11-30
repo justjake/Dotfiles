@@ -79,9 +79,10 @@ source with `CODEX_HOME="$HOME/.codex-personal" codex login`, not the default ap
 `vm.yaml` uses Lima 2.3+ and Apple Virtualization on ARM64 Macs. It has no
 host filesystem mounts, forwarded SSH agent, container runtime, or automatic
 application port forwarding. Host loopback access through Lima's gateway is
-disabled; this is not a firewall against other LAN addresses. The 1 TiB disk
-is sparse, not preallocated or a host-space reservation. Its actual writes
-still consume host free space. The Mac must remain awake for remote access.
+disabled; this is not a firewall against other LAN addresses. The 128 GiB
+disk is sparse: it uses host space only as the guest writes, up to that cap.
+Lima can grow the disk but not shrink it. The Mac must remain awake for remote
+access.
 The guest hostname is `sr72-micro`, reapplied at boot. Its internal Lima
 instance name remains `personal-codex` so existing wrappers continue to work.
 
@@ -100,6 +101,12 @@ dotfiles branch into `~/.dotfiles` without linking any host files, then run:
 sudo loginctl enable-linger "$USER"
 sh ~/.dotfiles/config/codex-thread-bridge/vm-guest-setup.sh
 ```
+
+The bootstrap mounts the personal source home, `~/.codex-personal`, from a
+preallocated 1 GiB ext4 image at `/var/lib/codex-protected/codex-personal.img`,
+so a full root disk cannot block writing a refreshed login. Thread state lives
+in the worker home and stays on the root disk. The mount opts out of discard and
+the fstrim timer, either of which would release the reserved blocks.
 
 The bootstrap verifies a pinned mise binary, configures Codex as `latest` in
 global mise settings, installs the existing bridge dependencies, and reuses
@@ -126,6 +133,9 @@ python3 ~/.dotfiles/config/codex-thread-bridge/vm-host.py start
 
 Stopping Docker Desktop does not affect this VM. Stopping the VM LaunchAgent
 with `vm-host.py stop` stops its supervision too; plain `limactl stop` does not.
+After a plain `limactl stop`, let the LaunchAgent start the VM again. A manual
+`limactl start` runs the VM outside the supervisor, so nothing holds the sleep
+assertion.
 The supervisor checks external power and the physical lid every five seconds.
 It holds an idle/system sleep assertion only while on AC power with the lid
 open. Battery power, a closed lid, an unreadable state, or VM exit releases it.
