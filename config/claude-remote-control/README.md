@@ -6,8 +6,10 @@ settings and workspace trust on the VM and out of dotfiles.
 
 ## Setup
 
-Use the VM's mise installation with the default shims directory, a working
-`~/src/x70view` checkout and a GitHub CLI login. Include
+Setup installs [Anthropic's native Claude Code](https://code.claude.com/docs/en/setup)
+in `~/.local/bin` on the latest channel. The x70view checkout still uses mise
+for its own tools. Have curl, a working `~/src/x70view` checkout and a GitHub
+CLI login available. Include
 `bin` and `config/claude-remote-control` in a sparse dotfiles checkout.
 Run from a terminal in the VM as the user who owns the checkout.
 
@@ -40,14 +42,14 @@ Remote Control server only. Keep the installed settings outside the project.
 Restart the idle server after changing the settings file, since Claude reads
 it once at startup.
 
-Every six hours, systemd checks the global mise `latest` channel for
-`claude-code` only. The timer handles missed runs and respects mise's release
-age policy. Claude's own updater is disabled in the service. The updater checks
-for child processes before downloading and again before restarting. It defers
-when the server has children and only restarts a running server whose executable
-differs from mise's current one.
+Claude's built-in automatic updates are enabled. A running server needs a
+restart to pick up a new binary. Every six hours, the timer runs the native
+`claude update` command when idle. It checks for sessions again before
+restarting and only restarts a running server whose executable differs from
+the native launcher target. A stopped server stays stopped.
 
 ```sh
+~/.local/bin/claude doctor
 systemctl --user status com.dotfiles.claude-remote-control.service
 systemctl --user list-timers 'com.dotfiles.claude*'
 systemctl --user start com.dotfiles.claude-remote-control-update.service

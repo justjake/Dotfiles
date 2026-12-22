@@ -10,8 +10,13 @@ case "${1:-}" in
     *) echo "Usage: $0 [--install-only]" >&2; exit 2 ;;
 esac
 
+cd "$HOME"
+claude="$HOME/.local/bin/claude"
+if [[ ! -x "$claude" ]]; then
+    curl -fsSL https://claude.ai/install.sh | bash -s latest
+fi
+"$claude" --version
 cd "$HOME/src/x70view"
-(cd "$HOME" && mise use --global --fuzzy claude-code@latest)
 if [[ "$(loginctl show-user "$(id -u)" -p Linger --value)" != yes ]]; then
     loginctl enable-linger "$(id -u)"
 fi
@@ -28,15 +33,15 @@ systemctl --user enable --now "$name-update.timer"
 if [[ "${1:-}" == --install-only ]]; then
     exit 0
 fi
-if ! claude auth status >/dev/null; then
-    claude auth login --claudeai
+if ! "$claude" auth status >/dev/null; then
+    "$claude" auth login --claudeai
 fi
 if ! systemctl --user is-active --quiet "$name.service" && [[ -t 0 ]]; then
     echo 'Confirm workspace trust and Remote Control if prompted. Press Ctrl+C once connected to hand off to systemd.'
     # The foreground CLI and this script share the terminal's process group.
     trap ':' INT
     result=0
-    claude remote-control --name x70view --spawn same-dir --no-create-session-in-dir --permission-mode bypassPermissions --settings "$settings" || result=$?
+    "$claude" remote-control --name x70view --spawn same-dir --no-create-session-in-dir --permission-mode bypassPermissions --settings "$settings" || result=$?
     trap - INT
     if [[ "$result" != 0 && "$result" != 130 ]]; then exit "$result"; fi
 fi

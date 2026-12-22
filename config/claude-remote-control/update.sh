@@ -2,9 +2,10 @@
 set -euo pipefail
 unit=com.dotfiles.claude-remote-control.service
 
-# Worktree sessions are children of the server. Keep their CLI on disk
-# and check again after the download in case a session started meanwhile.
+# Sessions are children of the server. Check again after the download
+# in case a session started meanwhile.
 check_idle() {
+    local result
     pid=$(systemctl --user show "$unit" --property=MainPID --value)
     if [[ "$pid" == 0 ]]; then return; fi
     if pgrep -P "$pid" >/dev/null; then
@@ -17,11 +18,21 @@ check_idle() {
     fi
 }
 
-check_idle
-mise upgrade --global claude-code
-binary=$(mise which claude)
-"$binary" --version
-check_idle
-if [[ "$pid" != 0 && ! "/proc/$pid/exe" -ef "$binary" ]]; then
-    systemctl --user try-restart "$unit"
+update_cli() {
+    "$1" update || return $?
+    "$1" --version
+}
+
+update_server() {
+    local binary=$1 pid
+    check_idle
+    update_cli "$binary" || return $?
+    check_idle
+    if [[ "$pid" != 0 && ! "/proc/$pid/exe" -ef "$binary" ]]; then
+        systemctl --user try-restart "$unit"
+    fi
+}
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    update_server "$HOME/.local/bin/claude"
 fi
