@@ -7,7 +7,7 @@ settings and workspace trust on the VM and out of dotfiles.
 ## Setup
 
 Use the VM's mise installation with the default shims directory, a working
-`~/src/x70view` checkout and a GitHub CLI login for its worktree hooks. Include
+`~/src/x70view` checkout and a GitHub CLI login. Include
 `bin` and `config/claude-remote-control` in a sparse dotfiles checkout.
 Run from a terminal in the VM as the user who owns the checkout.
 
@@ -31,8 +31,9 @@ when idle to pick up changes to the service definition.
 
 Open the Code tab in Claude or [Claude Code on the web](https://claude.ai/code)
 and select the VM's x70view folder under Remote Control. Sessions start on
-demand in the repository's managed worktrees. The service creates no
-conversation at boot. New sessions use Opus 5.6 with high effort and
+demand directly in `~/src/x70view`. They share the checkout, including its
+current branch and local edits. The service creates no conversation at boot.
+New sessions use Opus 5.6 with high effort and
 `bypassPermissions`. They can edit files and run commands with the VM user's
 access without routine approval prompts. These defaults apply to this
 Remote Control server only. Keep the installed settings outside the project.

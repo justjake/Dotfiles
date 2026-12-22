@@ -6,7 +6,7 @@ Type=exec
 WorkingDirectory=%h/src/x70view
 Environment=PATH=%h/.local/bin:%h/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin
 Environment=DISABLE_AUTOUPDATER=1
-ExecStart=%h/.local/share/mise/shims/claude remote-control --name x70view --spawn worktree --no-create-session-in-dir --permission-mode bypassPermissions --settings %h/.config/claude-remote-control/settings.json
+ExecStart=%h/.local/share/mise/shims/claude remote-control --name x70view --spawn same-dir --no-create-session-in-dir --permission-mode bypassPermissions --settings %h/.config/claude-remote-control/settings.json
 Restart=always
 RestartSec=30
 TimeoutStopSec=90

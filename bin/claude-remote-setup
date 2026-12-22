@@ -36,7 +36,7 @@ if ! systemctl --user is-active --quiet "$name.service" && [[ -t 0 ]]; then
     # The foreground CLI and this script share the terminal's process group.
     trap ':' INT
     result=0
-    claude remote-control --name x70view --spawn worktree --no-create-session-in-dir --permission-mode bypassPermissions --settings "$settings" || result=$?
+    claude remote-control --name x70view --spawn same-dir --no-create-session-in-dir --permission-mode bypassPermissions --settings "$settings" || result=$?
     trap - INT
     if [[ "$result" != 0 && "$result" != 130 ]]; then exit "$result"; fi
 fi
