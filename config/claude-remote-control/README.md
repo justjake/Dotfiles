@@ -31,8 +31,13 @@ when idle to pick up changes to the service definition.
 
 Open the Code tab in Claude or [Claude Code on the web](https://claude.ai/code)
 and select the VM's x70view folder under Remote Control. Sessions start on
-demand in the repository's managed worktrees. The service uses Claude's
-default permissions and creates no conversation at boot.
+demand in the repository's managed worktrees. The service creates no
+conversation at boot. New sessions use Opus 5.6 with high effort and
+`bypassPermissions`. They can edit files and run commands with the VM user's
+access without routine approval prompts. These defaults apply to this
+Remote Control server only. Keep the installed settings outside the project.
+Restart the idle server after changing the settings file, since Claude reads
+it once at startup.
 
 Every six hours, systemd checks the global mise `latest` channel for
 `claude-code` only. The timer handles missed runs and respects mise's release

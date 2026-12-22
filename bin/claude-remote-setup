@@ -15,6 +15,10 @@ cd "$HOME/src/x70view"
 if [[ "$(loginctl show-user "$(id -u)" -p Linger --value)" != yes ]]; then
     loginctl enable-linger "$(id -u)"
 fi
+settings="$HOME/.config/claude-remote-control/settings.json"
+if ! cmp -s "$source_dir/settings.json" "$settings"; then
+    install -Dm600 "$source_dir/settings.json" "$settings"
+fi
 install -Dm755 "$source_dir/update.sh" "$HOME/.local/libexec/claude-remote-update"
 install -d "$units"
 install -m600 "$source_dir"/"$name"*.{service,timer} "$units/"
@@ -32,7 +36,7 @@ if ! systemctl --user is-active --quiet "$name.service" && [[ -t 0 ]]; then
     # The foreground CLI and this script share the terminal's process group.
     trap ':' INT
     result=0
-    claude remote-control --name x70view --spawn worktree --no-create-session-in-dir || result=$?
+    claude remote-control --name x70view --spawn worktree --no-create-session-in-dir --permission-mode bypassPermissions --settings "$settings" || result=$?
     trap - INT
     if [[ "$result" != 0 && "$result" != 130 ]]; then exit "$result"; fi
 fi
