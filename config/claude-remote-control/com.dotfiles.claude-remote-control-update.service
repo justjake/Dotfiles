@@ -1,0 +1,9 @@
+[Unit]
+Description=Update mise-managed Claude Code and refresh idle Remote Control
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.local/bin:%h/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.local/libexec/claude-remote-update
+TimeoutStartSec=15min
+UMask=0077

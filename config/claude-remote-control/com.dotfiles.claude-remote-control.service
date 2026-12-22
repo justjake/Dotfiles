@@ -1,0 +1,16 @@
+[Unit]
+Description=Claude Code Remote Control for x70view
+
+[Service]
+Type=exec
+WorkingDirectory=%h/src/x70view
+Environment=PATH=%h/.local/bin:%h/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin
+Environment=DISABLE_AUTOUPDATER=1
+ExecStart=%h/.local/share/mise/shims/claude remote-control --name x70view --spawn worktree --no-create-session-in-dir
+Restart=always
+RestartSec=30
+TimeoutStopSec=90
+UMask=0077
+
+[Install]
+WantedBy=default.target

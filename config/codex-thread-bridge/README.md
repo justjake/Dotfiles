@@ -76,6 +76,8 @@ source with `CODEX_HOME="$HOME/.codex-personal" codex login`, not the default ap
 
 ## Dedicated Linux VM on macOS
 
+The guest can also run [Claude Code Remote Control for x70view](../claude-remote-control/README.md) as a separate user service.
+
 `vm.yaml` uses Lima 2.3+ and Apple Virtualization on ARM64 Macs. It has no
 host filesystem mounts, forwarded SSH agent, container runtime, or automatic
 application port forwarding. Host loopback access through Lima's gateway is

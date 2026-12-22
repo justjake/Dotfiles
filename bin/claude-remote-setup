@@ -1,0 +1,39 @@
+#!/bin/bash
+set -euo pipefail
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin"
+source_dir="${DOTFILES:-$HOME/.dotfiles}/config/claude-remote-control"
+units="$HOME/.config/systemd/user"
+name=com.dotfiles.claude-remote-control
+
+case "${1:-}" in
+    ""|--install-only) ;;
+    *) echo "Usage: $0 [--install-only]" >&2; exit 2 ;;
+esac
+
+cd "$HOME/src/x70view"
+(cd "$HOME" && mise use --global --fuzzy claude-code@latest)
+if [[ "$(loginctl show-user "$(id -u)" -p Linger --value)" != yes ]]; then
+    loginctl enable-linger "$(id -u)"
+fi
+install -Dm755 "$source_dir/update.sh" "$HOME/.local/libexec/claude-remote-update"
+install -d "$units"
+install -m600 "$source_dir"/"$name"*.{service,timer} "$units/"
+systemctl --user daemon-reload
+systemctl --user enable --now "$name-update.timer"
+
+if [[ "${1:-}" == --install-only ]]; then
+    exit 0
+fi
+if ! claude auth status >/dev/null; then
+    claude auth login --claudeai
+fi
+if ! systemctl --user is-active --quiet "$name.service" && [[ -t 0 ]]; then
+    echo 'Confirm workspace trust and Remote Control if prompted. Press Ctrl+C once connected to hand off to systemd.'
+    # The foreground CLI and this script share the terminal's process group.
+    trap ':' INT
+    result=0
+    claude remote-control --name x70view --spawn worktree --no-create-session-in-dir || result=$?
+    trap - INT
+    if [[ "$result" != 0 && "$result" != 130 ]]; then exit "$result"; fi
+fi
+systemctl --user enable --now "$name.service"
