@@ -11,7 +11,7 @@
 #   - submodules:     get all git submodules
 #   - ssh-config:     link my ssh-config into ~/.ssh/config
 #   - agent-skills:   link skills into ~/.codex/skills and ~/.claude/skills
-#   - rea-setup:      set up REA and Ghidra for the CLI, Codex and Claude Code
+#   - rea-setup:      set up REA with Ghidra and Kuna for the CLI, Codex and Claude Code
 #   - codex-bridge:   install the isolated Codex worker server configuration
 ####
 
@@ -168,7 +168,7 @@ where 'MODULE' is any installation function defined here:
   - submodules:     get all git submodules
   - ssh-config:     link my ssh-config into ~/.ssh/config
   - agent-skills:   link skills into ~/.codex/skills and ~/.claude/skills
-  - rea-setup:      set up REA and Ghidra for the CLI, Codex and Claude Code
+  - rea-setup:      set up REA with Ghidra and Kuna for the CLI, Codex and Claude Code
   - codex-bridge:   install the isolated Codex worker server configuration
   - desktop-config: links in XDG_DESKTOP settings in ~/.config
   - vscode:         links VS Code settings as appropriate

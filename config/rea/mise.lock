@@ -2,6 +2,46 @@
 
 lockfile_version = 2
 
+[[tools."github:Noelo-Lab/kuna"]]
+version = "1.1000"
+backend = "github:Noelo-Lab/kuna"
+specifiers = ["1.1000"]
+
+[tools."github:Noelo-Lab/kuna"."platforms.linux-arm64"]
+checksum = "sha256:7e530c360cf4ecd529c8879b2dbcdca40201e18fdcc2002ae5ac8cf172fe16b5"
+url = "https://github.com/Noelo-Lab/kuna/releases/download/v1.1000/kuna-v1.1000-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/Noelo-Lab/kuna/releases/assets/763929500"
+
+[tools."github:Noelo-Lab/kuna"."platforms.linux-arm64-musl"]
+checksum = "sha256:7e530c360cf4ecd529c8879b2dbcdca40201e18fdcc2002ae5ac8cf172fe16b5"
+url = "https://github.com/Noelo-Lab/kuna/releases/download/v1.1000/kuna-v1.1000-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/Noelo-Lab/kuna/releases/assets/763929500"
+
+[tools."github:Noelo-Lab/kuna"."platforms.linux-x64"]
+checksum = "sha256:21655687410a8e5782ac0c28b38417406127286b4dd49b35b9f109d85b621099"
+url = "https://github.com/Noelo-Lab/kuna/releases/download/v1.1000/kuna-v1.1000-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/Noelo-Lab/kuna/releases/assets/763929511"
+
+[tools."github:Noelo-Lab/kuna"."platforms.linux-x64-musl"]
+checksum = "sha256:df4f6b4aca44f3628fed3f539109f90b332ebc1bd4427af7fea5f10a82aed830"
+url = "https://github.com/Noelo-Lab/kuna/releases/download/v1.1000/kuna-v1.1000-linux-x86_64-musl.tar.gz"
+url_api = "https://api.github.com/repos/Noelo-Lab/kuna/releases/assets/763929508"
+
+[tools."github:Noelo-Lab/kuna"."platforms.macos-arm64"]
+checksum = "sha256:e88eaa860d69706a6d9c2ef28af227424335667397cca55285c9969f58620133"
+url = "https://github.com/Noelo-Lab/kuna/releases/download/v1.1000/kuna-v1.1000-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/Noelo-Lab/kuna/releases/assets/763929510"
+
+[tools."github:Noelo-Lab/kuna"."platforms.macos-x64"]
+checksum = "sha256:91c26c3a1a0c5fcf7806d5847759c5062fffdc634fbc357a71a89cea352e4f23"
+url = "https://github.com/Noelo-Lab/kuna/releases/download/v1.1000/kuna-v1.1000-macos-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/Noelo-Lab/kuna/releases/assets/763929672"
+
+[tools."github:Noelo-Lab/kuna"."platforms.windows-x64"]
+checksum = "sha256:0b387552f48b57d8c925dfad76b83901f9b6c511a82de84cc8b04ef2b58c13d9"
+url = "https://github.com/Noelo-Lab/kuna/releases/download/v1.1000/kuna-v1.1000-windows-x86_64.zip"
+url_api = "https://api.github.com/repos/Noelo-Lab/kuna/releases/assets/763929706"
+
 [[tools."http:ghidra"]]
 version = "12.2"
 backend = "http:ghidra"

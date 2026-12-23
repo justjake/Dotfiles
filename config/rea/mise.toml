@@ -4,6 +4,9 @@ node = "24.22.1"
 "npm:rea-agents" = "7.2.0"
 java = "temurin-25.0.5.1+2.0.LTS"
 
+# REA 7.2.0 verifies this release of the standalone decompiler.
+"github:Noelo-Lab/kuna" = "1.1000"
+
 [tools."http:ghidra"]
 version = "12.2"
 url = "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_{{ version }}_build/ghidra_{{ version }}_PUBLIC_20261016.zip"
@@ -12,6 +15,8 @@ strip_components = 1
 
 [env]
 GHIDRA_INSTALL_DIR = { value = "{{ tools['http:ghidra'].path }}", tools = true }
+REA_KUNA_COMMAND = { value = "{{ tools['github:Noelo-Lab/kuna'].path }}/kuna", tools = true }
+REA_ANALYSIS_PROVIDER = "{{ get_env(name='REA_ANALYSIS_PROVIDER', default='ghidra') }}"
 
 [settings]
 activate_aggressive = true
@@ -20,7 +25,7 @@ exec_auto_install = false
 lockfile = true
 
 [tasks.prepare]
-description = "Build missing Ghidra natives and verify the provider"
+description = "Build missing Ghidra natives and verify Ghidra and Kuna"
 run = '''
 set -eu
 case "$(uname -s)-$(uname -m)" in
@@ -28,7 +33,7 @@ case "$(uname -s)-$(uname -m)" in
         (cd "$GHIDRA_INSTALL_DIR/support/gradle" && ./gradlew --no-daemon --max-workers=6 buildNatives)
         ;;
 esac
-rea doctor --provider ghidra --filter-output healthy
+rea doctor --provider ghidra --provider kuna --filter-output healthy
 '''
 
 [tasks.setup]
@@ -43,5 +48,5 @@ if [ ! "$launcher" -ef "$PWD/rea" ]; then
 fi
 rea config --set "GHIDRA_INSTALL_DIR=$GHIDRA_INSTALL_DIR" --set "JAVA_HOME=$JAVA_HOME"
 rea setup --yes --client codex --client claude_code --filter-output status,clients,nextStep
-rea doctor --client codex --client claude_code --provider ghidra --skill --filter-output healthy,scope_checks
+rea doctor --client codex --client claude_code --provider ghidra --provider kuna --skill --filter-output healthy,scope_checks
 '''

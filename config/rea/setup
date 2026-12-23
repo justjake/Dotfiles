@@ -3,5 +3,5 @@ set -eu
 cd "$(dirname "$0")"
 
 # Only install this directory's tools, even with a larger global mise config.
-mise install node npm:rea-agents java http:ghidra
+mise install node npm:rea-agents java http:ghidra github:Noelo-Lab/kuna
 exec mise run setup
