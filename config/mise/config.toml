@@ -3,14 +3,8 @@
 bun = "latest"
 coder = "latest"
 kubectl = "latest"
-node = "24.22.1"
-"npm:rea-agents" = "7.2.0"
 opencode = "latest"
 usage = "latest"
-
-[env]
-GHIDRA_INSTALL_DIR = "/opt/homebrew/opt/ghidra/libexec"
-JAVA_HOME = "/opt/homebrew/opt/openjdk@25/libexec/openjdk.jdk/Contents/Home"
 
 [settings]
 lockfile = true

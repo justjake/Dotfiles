@@ -11,7 +11,7 @@
 #   - submodules:     get all git submodules
 #   - ssh-config:     link my ssh-config into ~/.ssh/config
 #   - agent-skills:   link skills into ~/.codex/skills and ~/.claude/skills
-  - rea-setup:      install REA via mise and register its MCP server with Codex and Claude Code
+#   - rea-setup:      set up REA and Ghidra for the CLI, Codex and Claude Code
 #   - codex-bridge:   install the isolated Codex worker server configuration
 ####
 
@@ -99,14 +99,8 @@ function agent-skills () {
     done
 }
 
-# REA: install the mise-managed CLI, register its MCP server with Codex and
-# Claude Code, and refresh the bundled skill. Provider tools such as Ghidra are
-# picked up from the GHIDRA_INSTALL_DIR and JAVA_HOME [env] entries in
-# config/mise/config.toml.
 function rea-setup () {
-    local rea_mise_dir="$DOTFILES_DIR/config/mise"
-    mise -C "$rea_mise_dir" install
-    mise -C "$rea_mise_dir" exec -- rea setup --yes --client codex --client claude_code
+    "$DOTFILES_DIR/config/rea/setup"
 }
 
 function codex-bridge () {
@@ -174,7 +168,7 @@ where 'MODULE' is any installation function defined here:
   - submodules:     get all git submodules
   - ssh-config:     link my ssh-config into ~/.ssh/config
   - agent-skills:   link skills into ~/.codex/skills and ~/.claude/skills
-  - rea-setup:      install REA via mise and register its MCP server with Codex and Claude Code
+  - rea-setup:      set up REA and Ghidra for the CLI, Codex and Claude Code
   - codex-bridge:   install the isolated Codex worker server configuration
   - desktop-config: links in XDG_DESKTOP settings in ~/.config
   - vscode:         links VS Code settings as appropriate

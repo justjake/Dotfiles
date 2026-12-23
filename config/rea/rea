@@ -1,0 +1,10 @@
+#!/usr/bin/env zsh
+set -eu
+
+# Load the pinned tools, then resolve relative arguments in the caller's directory.
+exec mise -C "${0:A:h}" exec -- sh -ec '
+    cli=$(mise which rea)
+    cd "$1"
+    shift
+    exec "$cli" "$@"
+' rea "$PWD" "$@"

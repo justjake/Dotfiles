@@ -1,0 +1,47 @@
+# Run ./setup after changing pins to refresh the CLI, skills and both MCP clients.
+[tools]
+node = "24.22.1"
+"npm:rea-agents" = "7.2.0"
+java = "temurin-25.0.5.1+2.0.LTS"
+
+[tools."http:ghidra"]
+version = "12.2"
+url = "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_{{ version }}_build/ghidra_{{ version }}_PUBLIC_20261016.zip"
+checksum = "sha256:2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67"
+strip_components = 1
+
+[env]
+GHIDRA_INSTALL_DIR = { value = "{{ tools['http:ghidra'].path }}", tools = true }
+
+[settings]
+activate_aggressive = true
+task.run_auto_install = false
+exec_auto_install = false
+lockfile = true
+
+[tasks.prepare]
+description = "Build missing Ghidra natives and verify the provider"
+run = '''
+set -eu
+case "$(uname -s)-$(uname -m)" in
+    Darwin-*|Linux-aarch64)
+        (cd "$GHIDRA_INSTALL_DIR/support/gradle" && ./gradlew --no-daemon --max-workers=6 buildNatives)
+        ;;
+esac
+rea doctor --provider ghidra --filter-output healthy
+'''
+
+[tasks.setup]
+description = "Configure REA for the CLI, Codex and Claude Code"
+depends = ["prepare"]
+run = '''
+set -eu
+mkdir -p "$HOME/.local/bin"
+launcher="$HOME/.local/bin/rea"
+if [ ! "$launcher" -ef "$PWD/rea" ]; then
+    ln -s "$PWD/rea" "$launcher"
+fi
+rea config --set "GHIDRA_INSTALL_DIR=$GHIDRA_INSTALL_DIR" --set "JAVA_HOME=$JAVA_HOME"
+rea setup --yes --client codex --client claude_code --filter-output status,clients,nextStep
+rea doctor --client codex --client claude_code --provider ghidra --skill --filter-output healthy,scope_checks
+'''

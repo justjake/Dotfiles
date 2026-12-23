@@ -1,0 +1,2 @@
+# REA writes machine-specific paths here when ~/.config links to dotfiles.
+/rea.json

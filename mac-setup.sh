@@ -64,7 +64,6 @@ mac_brew_cli()  {
     brew install scmpuff
     brew install mas
     brew install 1password-cli
-    brew install ghidra
   )
 }
 
